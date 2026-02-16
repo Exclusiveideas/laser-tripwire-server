@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Laser Tripwire Security</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <h1 class="header-title">IoT Laser Tripwire Security</h1>
+      <span class="status-badge" id="connectionStatus">
+        <span class="status-dot offline"></span>
+        <span class="status-text">Connecting...</span>
+      </span>
+    </div>
+    <div class="header-right">
+      <button class="arm-btn armed" id="armToggle" onclick="toggleArm()">
+        <span class="arm-icon">&#x1F6E1;</span>
+        <span id="armText">ARMED</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Top Cards Row -->
+    <div class="cards-row">
+      <!-- Live Status Card -->
+      <div class="card">
+        <h3 class="card-title">Live Status</h3>
+        <div class="card-body">
+          <div class="stat-row">
+            <span class="stat-label">Device Status</span>
+            <span class="stat-value" id="deviceStatus">
+              <span class="status-dot offline"></span> Offline
+            </span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Last Heartbeat</span>
+            <span class="stat-value" id="lastHeartbeat">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">WiFi Signal</span>
+            <span class="stat-value" id="wifiStrength">-- dBm</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Device Uptime</span>
+            <span class="stat-value" id="deviceUptime">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Card -->
+      <div class="card">
+        <h3 class="card-title">Statistics</h3>
+        <div class="card-body">
+          <div class="stat-row">
+            <span class="stat-label">Total Alerts</span>
+            <span class="stat-value stat-number" id="totalAlerts">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Alerts Today</span>
+            <span class="stat-value stat-number" id="alertsToday">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Last Alert</span>
+            <span class="stat-value" id="lastAlertTime">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">WS Clients</span>
+            <span class="stat-value" id="wsClients">1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest Alert Card -->
+      <div class="card card-alert">
+        <h3 class="card-title">Latest Alert</h3>
+        <div class="card-body" id="latestAlertCard">
+          <div class="no-alerts">No alerts yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert History Section -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Alert History</h2>
+        <button class="btn btn-sm" onclick="loadAlerts()">Refresh</button>
+      </div>
+      <div class="alert-grid" id="alertGrid">
+        <div class="no-alerts">No alerts recorded</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Image Modal -->
+  <div class="modal" id="imageModal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <img id="modalImage" src="" alt="Alert Photo">
+      <div class="modal-info" id="modalInfo"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Audio Toggle -->
+  <button class="audio-toggle" id="audioToggle" onclick="toggleAudio()" title="Toggle alert sound">
+    <span id="audioIcon">&#x1F507;</span>
+  </button>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
